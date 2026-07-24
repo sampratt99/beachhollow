@@ -7,26 +7,6 @@
 const POEMS = {
   verandah: [
   {
-    title: "Great Blue at Dusk",
-    author: "Charles W. Pratt",
-    source: "Great Blue",
-    stanzas: [[
-    "Standing still watching",
-    "A great blue heron",
-    "Standing still watching",
-    "Getting no richer",
-    "Getting no poorer",
-    "Getting no fatter",
-    "Getting no dinner",
-    "What are we doing",
-    "Still standing watching",
-    "Getting no bluer",
-    "Getting no greyer",
-    "Getting no wiser",
-    "Standing still watching"]]
-
-  },
-  {
     title: "The Verandah",
     author: "Charles W. Pratt",
     source: "From the Box Marked Some Are Missing",
@@ -119,6 +99,26 @@ const POEMS = {
     "And on the verandah now a shadowy form",
     "Seining for ghosts with his loose nets of rhyme."]]
 
+
+  },
+  {
+    title: "Great Blue at Dusk",
+    author: "Charles W. Pratt",
+    source: "Great Blue",
+    stanzas: [[
+    "Standing still watching",
+    "A great blue heron",
+    "Standing still watching",
+    "Getting no richer",
+    "Getting no poorer",
+    "Getting no fatter",
+    "Getting no dinner",
+    "What are we doing",
+    "Still standing watching",
+    "Getting no bluer",
+    "Getting no greyer",
+    "Getting no wiser",
+    "Standing still watching"]]
 
   },
   {
@@ -330,7 +330,9 @@ const ROOMS = [
 { id: "sleeping", num: "17", name: "The Sleeping Porch", floor: "Second", dims: "16'-0\" × 19'-0\"", exposure: "South-facing" },
 { id: "bath", num: "18", name: "The Hall Bath", floor: "Second", dims: "8'-0\" × 19'-0\"", exposure: "South-facing" },
 { id: "nursery", num: "19", name: "The Nursery", floor: "Second", dims: "11'-0\" × 19'-0\"", exposure: "South-facing" },
-{ id: "back", num: "20", name: "The Back Bedroom", floor: "Second", dims: "12'-0\" × 19'-0\"", exposure: "East-facing" }];
+{ id: "back", num: "20", name: "The Back Bedroom", floor: "Second", dims: "12'-0\" × 19'-0\"", exposure: "East-facing" },
+{ id: "yellow", num: "21", name: "The Yellow Room", floor: "Second", dims: "14'-0\" × 12'-0\"", exposure: "South & west" },
+{ id: "bedNW", num: "22", name: "Bedroom", floor: "Second", dims: "18'-0\" × 16'-0\"", exposure: "North & west" }];
 
 
 /* default per-room story content (placeholder objects + sleepers) */
@@ -368,7 +370,7 @@ function getRoom(id) {
   const BED_IDS = new Set([
     "fbed-stair", "fbed-east", "fbed-side",
     "captains", "frontE", "frontW", "hallBed",
-    "bunk", "maids", "sleeping", "nursery", "back"]);
+    "bunk", "maids", "sleeping", "nursery", "back", "yellow", "bedNW"]);
   return {
     ...meta,
     bed: BED_IDS.has(id),
@@ -429,11 +431,12 @@ function HomeSection({ onJump, onOpenImage }) {
 
       <div className="col-right">
         <figure className="hero-frame">
-          <ImgSlot
-            label="THE HOUSE FROM THE LANE"
-            onClick={() => onOpenImage({ label: "BEACH HOLLOW, c. 1899", caption: "The house as it stood at the close of the century" })} />
-          
-          <figcaption>BEACH HOLLOW · c. 1899 · drop in archival photograph</figcaption>
+          <img
+            className="hero-photo"
+            src={resolveAsset("img/home/hero.png")}
+            alt="Beach Hollow from the dock at Red Brook Harbor"
+            onClick={() => onOpenImage({ src: "img/home/hero.png", label: "BEACH HOLLOW", caption: "From the dock at Red Brook Harbor, a summer evening" })}
+          />
         </figure>
       </div>
 
@@ -645,34 +648,34 @@ const FT_GENERATIONS = [
 {
   id: "gen-ii", roman: "II",
   units: [
-  { id: "john", a: { name: "John Pratt", born: 1929, approx: true, sex: "m" } },
-  { id: "pat", a: { name: "Pat Pratt", born: 1932, approx: true, sex: "m" } },
+  { id: "john", a: { name: "John W. Pratt", born: 1931, sex: "m", photo: "img/family/john-pratt.jpg" } },
+  { id: "pat", a: { name: "Frederick A. Pratt", born: 1933, died: 2024, sex: "m", photo: "img/family/frederick-a-pratt.jpg" } },
   { id: "charles", descKey: "a", spouseSide: "right",
-    a: { name: "Charles W. Pratt", born: 1935, died: 2012, sex: "m", photo: "img/family/charles-w-pratt.jpg" },
-    b: { name: "Joan Pratt", maiden: "Callaway", born: 1939, sex: "f" } }]
+    a: { name: "Charles W. Pratt", born: 1935, died: 2012, sex: "m", photo: "img/family/charles-w-pratt.jpg", audio: true },
+    b: { name: "Joan Pratt", maiden: "Callaway", born: 1939, sex: "f", photo: "img/family/joan-pratt.png" } }]
 },
 {
   id: "gen-iii", roman: "III",
   units: [
   { id: "sarah", descKey: "a", spouseSide: "left",
-    a: { name: "Sarah Dawley", maiden: "Pratt", born: 1964, approx: true, sex: "f" },
-    b: { name: "Jack Dawley", born: 1963, approx: true, sex: "m" } },
+    a: { name: "Sarah Dawley", maiden: "Pratt", born: 1964, sex: "f", photo: "img/family/sarah-dawley.png" },
+    b: { name: "Jack Dawley", born: 1961, sex: "m", photo: "img/family/jack-dawley.png" } },
   { id: "tim", descKey: "a", spouseSide: "right",
-    a: { name: "Tim Pratt", born: 1966, sex: "m" },
-    b: { name: "Kerri Pratt", maiden: "Talty", born: 1969, sex: "f" } }]
+    a: { name: "Tim Pratt", born: 1966, sex: "m", photo: "img/family/tim-pratt.jpg" },
+    b: { name: "Kerri Pratt", maiden: "Talty", born: 1969, sex: "f", photo: "img/family/kerri-pratt.jpg" } }]
 },
 {
   id: "gen-iv", roman: "IV",
   units: [
   { id: "liza", descKey: "a", spouseSide: "left",
-    a: { name: "Liza Aaseng", maiden: "Dawley", born: 1994, sex: "f" },
-    b: { name: "Kris Aaseng", born: 1993, approx: true, sex: "m" } },
+    a: { name: "Liza Aaseng", maiden: "Dawley", born: 1994, sex: "f", photo: "img/family/liza-aaseng.png" },
+    b: { name: "Kris Aaseng", born: 1994, sex: "m", photo: "img/family/kris-aaseng.png" } },
   { id: "anna", descKey: "a", spouseSide: "right",
-    a: { name: "Anna Dawley", born: 1996, sex: "f" },
-    b: { name: "Shannon", born: null, sex: "f" } },
-  { id: "devin", a: { name: "Devin Pratt", born: 1996, sex: "m" } },
-  { id: "sam", a: { name: "Sam Pratt", born: 1999, sex: "m" } },
-  { id: "ben", a: { name: "Ben Pratt", born: 2002, sex: "m" } }]
+    a: { name: "Anna Dawley", born: 1996, sex: "f", photo: "img/family/anna-dawley.png" },
+    b: { name: "Shannon Lipe", born: 1996, sex: "f", photo: "img/family/shannon.png" } },
+  { id: "devin", a: { name: "Devin Pratt", born: 1996, sex: "m", photo: "img/family/devin-pratt.jpg" } },
+  { id: "sam", a: { name: "Sam Pratt", born: 1999, sex: "m", photo: "img/family/sam-pratt.jpg" } },
+  { id: "ben", a: { name: "Ben Pratt", born: 2002, sex: "m", photo: "img/family/ben-pratt.jpg" } }]
 }];
 
 
@@ -742,7 +745,8 @@ function FtCard({ person, isDescendant }) {
       <FtPortrait person={person} />
       <div className="ft-card-name">{person.name}</div>
       <div className="ft-card-maiden">
-        {person.maiden ? <>n&eacute;e {person.maiden}</> : "\u00a0"}
+        {person.maiden ? <>n&eacute;e {person.maiden}</> :
+        (person.audio && typeof RecitationChip === "function" ? <RecitationChip /> : "\u00a0")}
       </div>
       <div className="ft-card-rule"><span>◆</span></div>
       <div className="ft-card-dates">{ftYears(person)}</div>
@@ -885,7 +889,6 @@ function FamilySection() {
   return (
     <section className="section family">
       <h2>The Family</h2>
-      <div className="sub">Four generations of the Pratt family · 1948 — present</div>
 
       <div className="ft-tree">
         <div className="ft-tree-inner" ref={treeRef}>
@@ -946,7 +949,9 @@ const TIMELINE = [
 { year: 2012, kind: "Succession", title: "The house passes to Sarah and Tim",
   body: "Charlie Pratt dies. Beach Hollow turns over to Sarah and Tim." },
 { year: 2023, kind: "Marriage", title: "Liza marries Kris",
-  body: "Oldest grandchild Liza Dawley marries Kris Aaseng at the house." }];
+  body: "Oldest grandchild Liza Dawley marries Kris Aaseng at the house." },
+{ year: 2023, kind: "Marriage", title: "Anna marries Shannon",
+  body: "Anna Dawley marries Shannon Lipe." }];
 
 
 function TimelineSection() {

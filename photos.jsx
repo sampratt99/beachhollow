@@ -90,6 +90,10 @@ const ROOM_PHOTOS = {
   bath: [],
   nursery: [],
   back: [],
+  yellow: [
+    { src: "img/yellow/01.png" },
+  ],
+  bedNW: [],
 
 };
 

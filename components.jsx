@@ -171,6 +171,11 @@ function Objects({ items }) {
    Drawer — pulls up from bottom, holds room detail
    ──────────────────────────────────────────────────────────────── */
 function Drawer({ room, onClose, onOpenImage }) {
+  const drawerRef = useRef(null);
+  const dragRef = useRef({ active: false, startY: 0, dy: 0 });
+  const [dragY, setDragY] = useState(0);
+  const [dragging, setDragging] = useState(false);
+
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -180,6 +185,32 @@ function Drawer({ room, onClose, onOpenImage }) {
       document.body.style.overflow = "";
     };
   }, [onClose]);
+
+  // Drag / swipe the handle down to dismiss (works with mouse + touch).
+  const CLOSE_THRESHOLD = 110;
+  const onHandleDown = (e) => {
+    dragRef.current = { active: true, startY: e.clientY, dy: 0 };
+    setDragging(true);
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+    const move = (ev) => {
+      if (!dragRef.current.active) return;
+      const dy = Math.max(0, ev.clientY - dragRef.current.startY);
+      dragRef.current.dy = dy;
+      setDragY(dy);
+    };
+    const up = () => {
+      dragRef.current.active = false;
+      setDragging(false);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      if (dragRef.current.dy > CLOSE_THRESHOLD) onClose();
+      else setDragY(0);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  };
 
   if (!room) return null;
 
@@ -228,8 +259,20 @@ function Drawer({ room, onClose, onOpenImage }) {
   return (
     <>
       <div className="drawer-back" onClick={onClose} />
-      <div className="drawer" role="dialog" aria-modal="true">
-        <div className="drawer-handle">
+      <div
+        ref={drawerRef}
+        className="drawer"
+        role="dialog"
+        aria-modal="true"
+        style={{
+          transform: dragY ? `translateY(${dragY}px)` : undefined,
+          animation: (dragging || dragY) ? "none" : undefined,
+          transition: dragging ? "none" : "transform .28s cubic-bezier(.4,0,.2,1)"
+        }}>
+        <div
+          className="drawer-handle"
+          onPointerDown={onHandleDown}
+          style={{ cursor: "grab", touchAction: "none" }}>
           <div className="pull" />
           PULL TO CLOSE
         </div>
@@ -238,6 +281,14 @@ function Drawer({ room, onClose, onOpenImage }) {
           <header className="drawer-hd">
             <h2>{room.name}</h2>
           </header>
+
+          {room.id === "dock" && typeof CDCNotebook === "function" &&
+          <CDCNotebook onOpenImage={onOpenImage} />
+          }
+
+          {room.id === "living" && typeof SailingFlags === "function" &&
+          <SailingFlags onOpenImage={onOpenImage} />
+          }
 
           {epigraph && hasPhotos ?
           <div className="drawer-grid story-photos">
@@ -252,6 +303,10 @@ function Drawer({ room, onClose, onOpenImage }) {
             <Gallery photos={photos} roomName={room.name} onOpenImage={onOpenImage} />
           </div> :
           null
+          }
+
+          {room.id === "verandah" && typeof Recitation === "function" &&
+          <Recitation />
           }
 
           {hasPoems &&
