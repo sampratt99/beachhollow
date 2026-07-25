@@ -4,7 +4,8 @@ const { useState: useStateApp, useEffect: useEffectApp } = React;
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "showGrain": true,
-  "stainIntensity": "standard"
+  "stainIntensity": "standard",
+  "archiveMood": "vault"
 } /*EDITMODE-END*/;
 
 const SECTIONS = [
@@ -12,6 +13,7 @@ const SECTIONS = [
 { id: "house", label: "The House" },
 { id: "family", label: "The Family" },
 { id: "timeline", label: "Timeline" },
+{ id: "archives", label: "The Archives" },
 { id: "guestbook", label: "Guest Book" }];
 
 
@@ -71,6 +73,7 @@ function App() {
         {section === "house" && <HouseSection onOpenRoom={setRoom} />}
         {section === "family" && <FamilySection />}
         {section === "timeline" && <TimelineSection />}
+        {section === "archives" && <ArchivesSection mood={t.archiveMood} />}
         {section === "guestbook" && <GuestBookSection />}
       </div>
 
@@ -104,6 +107,13 @@ function App() {
           value={t.stainIntensity}
           options={["off", "subtle", "standard", "heavy"]}
           onChange={(v) => setTweak("stainIntensity", v)} />
+
+        <TweakSection label="The Archives" />
+        <TweakRadio
+          label="Gallery light"
+          value={t.archiveMood}
+          options={["vault", "lamplight", "paper"]}
+          onChange={(v) => setTweak("archiveMood", v)} />
 
         <TweakSection label="Jump to" />
         <TweakButton label="Open a sample room" onClick={() => setRoom(getRoom("captains"))} />
